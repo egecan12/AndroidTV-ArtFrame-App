@@ -36,8 +36,6 @@ import kotlinx.coroutines.delay
 @Composable
 fun QuickMenu(
     visible: Boolean,
-    artworkTitle: String,
-    artworkArtist: String,
     onPrevious: () -> Unit,
     onNext: () -> Unit,
     onSettings: () -> Unit,
@@ -86,20 +84,6 @@ fun QuickMenu(
                     .padding(bottom = 40.dp, start = 48.dp, end = 48.dp),
                 horizontalAlignment = Alignment.CenterHorizontally
             ) {
-                if (artworkTitle.isNotBlank()) {
-                    Text(
-                        text = artworkTitle,
-                        style = MaterialTheme.typography.titleLarge,
-                        color = Color.White.copy(alpha = 0.95f)
-                    )
-                    Text(
-                        text = artworkArtist,
-                        style = MaterialTheme.typography.titleMedium,
-                        color = Color.White.copy(alpha = 0.7f)
-                    )
-                    Spacer(modifier = Modifier.height(24.dp))
-                }
-
                 Row(
                     horizontalArrangement = Arrangement.spacedBy(16.dp),
                     verticalAlignment = Alignment.CenterVertically

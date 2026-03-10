@@ -2,6 +2,14 @@
 
 A premium art display app for Android TV / Google TV that transforms any television into a digital picture frame.
 
+## Download
+
+Install the app on your Android TV or emulator:
+
+- **[Download FrameTV.apk](https://github.com/egecan12/AndroidTV-ArtFrame-App/raw/main/releases/FrameTV.apk)** — copy this APK to your TV (e.g. via USB or cloud) and install.
+
+If the link above returns 404, the APK has not been added to the `releases/` folder yet. Build the app in Android Studio, copy `app/build/outputs/apk/debug/app-debug.apk` to `releases/FrameTV.apk`, then commit and push.
+
 Displays high-resolution artworks one at a time, surrounded by a configurable mat border (passepartout), creating the illusion of a framed museum print on the wall.
 
 ## Features

@@ -131,8 +131,6 @@ fun ArtDisplayScreen(
             // Quick menu overlay
             QuickMenu(
                 visible = uiState.isMenuVisible,
-                artworkTitle = uiState.currentArtwork?.title.orEmpty(),
-                artworkArtist = uiState.currentArtwork?.artist.orEmpty(),
                 onPrevious = viewModel::previousArtwork,
                 onNext = viewModel::nextArtwork,
                 onSettings = viewModel::showSettings,

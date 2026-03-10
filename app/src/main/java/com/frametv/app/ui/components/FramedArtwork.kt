@@ -129,6 +129,7 @@ fun FramedArtwork(
             ) {
                 val imageModel = when (val source = artwork.source) {
                     is ArtworkSource.Bundled -> source.resId
+                    is ArtworkSource.Asset -> "file:///android_asset/${source.assetPath}"
                     is ArtworkSource.LocalFile -> source.path
                     is ArtworkSource.RemoteUrl -> source.url
                 }

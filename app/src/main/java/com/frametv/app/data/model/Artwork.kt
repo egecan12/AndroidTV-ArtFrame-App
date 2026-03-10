@@ -13,6 +13,8 @@ data class Artwork(
 
 sealed class ArtworkSource {
     data class Bundled(@DrawableRes val resId: Int) : ArtworkSource()
+    /** Path relative to assets folder, e.g. "artworks/starry_night.jpg" */
+    data class Asset(val assetPath: String) : ArtworkSource()
     data class LocalFile(val path: String) : ArtworkSource()
     data class RemoteUrl(val url: String) : ArtworkSource()
 }

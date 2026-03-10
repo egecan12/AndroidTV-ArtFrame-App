@@ -32,36 +32,34 @@ fun ArtworkInfoOverlay(
         modifier = modifier
     ) {
         artwork?.let {
-            Box(
-                modifier = Modifier.fillMaxSize(),
-                contentAlignment = Alignment.BottomStart
-            ) {
-                Column(
-                    modifier = Modifier
-                        .padding(40.dp)
-                        .background(
-                            Color.Black.copy(alpha = 0.5f),
-                            RoundedCornerShape(8.dp)
-                        )
-                        .padding(horizontal = 20.dp, vertical = 12.dp),
-                    verticalArrangement = Arrangement.spacedBy(2.dp)
+            val subtitle = buildString {
+                append(it.artist)
+                if (it.year.isNotBlank()) {
+                    append(", ")
+                    append(it.year)
+                }
+            }
+            if (subtitle.isNotBlank()) {
+                Box(
+                    modifier = Modifier.fillMaxSize(),
+                    contentAlignment = Alignment.BottomStart
                 ) {
-                    Text(
-                        text = it.title,
-                        style = MaterialTheme.typography.titleLarge,
-                        color = Color.White.copy(alpha = 0.9f)
-                    )
-                    Text(
-                        text = buildString {
-                            append(it.artist)
-                            if (it.year.isNotBlank()) {
-                                append(", ")
-                                append(it.year)
-                            }
-                        },
-                        style = MaterialTheme.typography.titleMedium,
-                        color = Color.White.copy(alpha = 0.7f)
-                    )
+                    Column(
+                        modifier = Modifier
+                            .padding(40.dp)
+                            .background(
+                                Color.Black.copy(alpha = 0.5f),
+                                RoundedCornerShape(8.dp)
+                            )
+                            .padding(horizontal = 20.dp, vertical = 12.dp),
+                        verticalArrangement = Arrangement.spacedBy(2.dp)
+                    ) {
+                        Text(
+                            text = subtitle,
+                            style = MaterialTheme.typography.titleMedium,
+                            color = Color.White.copy(alpha = 0.7f)
+                        )
+                    }
                 }
             }
         }
